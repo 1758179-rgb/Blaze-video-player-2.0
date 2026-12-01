@@ -27,7 +27,10 @@
           <kbd aria-hidden="true">⌘</kbd>
         </form>
         <button id="searchButton" class="icon-button" type="button" aria-label="Focus search">⌕</button>
+        <button id="moonModeButton" class="icon-button moon-mode-button" type="button" aria-pressed="false" title="Toggle Moon Mode">☾</button>
         <button id="randomAnimeButton" class="icon-button random-button" type="button" aria-label="Pick a random anime" title="Random anime">⤨</button>
+        <button id="notificationsButton" class="icon-button utility-button" type="button" aria-label="Notifications" title="Notifications">♧</button>
+        <button id="profileButton" class="icon-button utility-button" type="button" aria-label="Profile and settings" title="Profile and settings">●</button>
       </header>
 
       <main id="home" class="hero cyberpunk-featured">
@@ -51,24 +54,20 @@
         <div id="genreList" class="genre-list"></div>
         <button class="genre-scroll" type="button" data-genre-scroll="right" aria-label="Scroll genres right">›</button>
       </section>
-
       <p id="searchStatus" class="search-status" aria-live="polite"></p>
 
       <section id="top-airing" class="catalog-section airing-section" aria-labelledby="airingHeading">
         <div class="section-header"><div><p class="section-kicker">ON THE RADAR</p><h2 id="airingHeading">Top Airing</h2></div><p class="section-note">Series currently highlighted in this catalog.</p></div>
         <div id="topAiringGrid" class="airing-list"></div>
       </section>
-
       <section id="popular" class="catalog-section" aria-labelledby="popularHeading">
         <div class="section-header"><div><p class="section-kicker">FAN FAVORITES</p><h2 id="popularHeading">Popular</h2></div><p class="section-note">Popular picks, sorted by catalog rating.</p></div>
         <div id="popularGrid" class="series-grid"></div>
       </section>
-
       <section id="series" class="catalog-section" aria-labelledby="seriesHeading">
         <div class="section-header"><div><p class="section-kicker">BROWSE THE LIBRARY</p><h2 id="seriesHeading">Anime Series</h2></div><p class="section-note">Choose a show to view its episode list.</p></div>
         <div id="seriesGrid" class="series-grid"></div>
       </section>
-
       <section id="movies" class="catalog-section" aria-labelledby="moviesHeading">
         <div class="section-header"><div><p class="section-kicker">FEATURED FILMS</p><h2 id="moviesHeading">Movies</h2></div><p class="section-note">Select a movie to load its available player.</p></div>
         <div id="movieGrid" class="series-grid"></div>
@@ -77,6 +76,12 @@
       <section id="watch-history" class="catalog-section" aria-labelledby="historyHeading">
         <div class="section-header"><div><p class="section-kicker">PICK UP WHERE YOU LEFT OFF</p><h2 id="historyHeading">Watch History</h2></div><button id="clearHistory" class="history-clear" type="button">Clear history</button></div>
         <div id="watchHistoryGrid" class="history-list"><p class="empty-state">Your played episodes will appear here.</p></div>
+      </section>
+
+      <section class="community-section catalog-section" aria-labelledby="communityHeading">
+        <div class="section-header"><div><p class="section-kicker">VIRGINIA COMMUNITY</p><h2 id="communityHeading">Comments</h2></div><p class="section-note">This demo stores comments only in this browser.</p></div>
+        <form id="commentForm" class="comment-form"><label class="visually-hidden" for="commentInput">Write a comment</label><input id="commentInput" maxlength="400" placeholder="Share a thought about the catalog..." required /><button class="primary-btn" type="submit">Post</button></form>
+        <div id="commentsList" class="comments-list"></div>
       </section>
 
       <section id="watchSection" class="watch-section" aria-label="Video player" hidden>
@@ -88,13 +93,29 @@
               <div id="playerPlaceholder" class="player-placeholder"><span class="play-mark" aria-hidden="true">▶</span><p id="playerMessage">Select an episode or movie to play it here.</p></div>
             </div>
             <h3 id="videoTitle" class="video-title">Select a title to start watching</h3>
-            <p class="player-hint">Playback depends on the source's sharing and embed settings.</p>
+            <p class="player-hint">If a video has Japanese audio, use the embedded player’s CC/subtitle controls when available. External subtitle files are not included.</p>
+            <div class="player-tools"><button id="skipPreferenceButton" class="settings-toggle" type="button" aria-pressed="false">Auto-skip intro/outro: Off</button><span class="player-hint">Skip controls depend on whether the video host exposes playback controls.</span></div>
           </div>
           <aside class="player-playlist" aria-label="Episodes or movie source"><h3 id="playlistHeading">Episodes <span id="episodeCount"></span></h3><div id="episodeList" class="player-playlist-items"></div></aside>
         </div>
       </section>
     </div>
+
+    <dialog id="profileDialog" class="utility-dialog">
+      <form method="dialog" class="dialog-header"><h2>Profile &amp; Settings</h2><button class="icon-button" aria-label="Close">×</button></form>
+      <label class="setting-row">Profile name<input id="profileName" maxlength="32" placeholder="Guest viewer" /></label>
+      <label class="setting-row">Preferred subtitle language<select id="subtitleLanguage"><option>Japanese</option><option>English</option><option>Spanish</option><option>None</option></select></label>
+      <label class="setting-row"><span>Notifications</span><input id="notificationsEnabled" type="checkbox" /></label>
+      <button id="saveSettings" class="primary-btn" type="button">Save settings</button>
+      <p class="dialog-note">Profile, comments, and settings are saved locally in this browser. Global comments/profiles require a server and user authentication.</p>
+    </dialog>
+    <dialog id="notificationsDialog" class="utility-dialog">
+      <form method="dialog" class="dialog-header"><h2>Notifications</h2><button class="icon-button" aria-label="Close">×</button></form>
+      <p id="notificationMessage" class="dialog-note">No new notifications.</p>
+    </dialog>
+
     <script src="app.js"></script>
+    <script src="catalog-extension.js"></script>
     <script src="features.js"></script>
   </body>
 </html>
