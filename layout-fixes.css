@@ -1,0 +1,48 @@
+/* Sticky top navigation, search-adjacent notifications, static genre rail, and compact history. */
+.topbar {
+  position: sticky !important;
+  top: 0;
+  z-index: 100 !important;
+  display: flex !important;
+  flex-wrap: nowrap;
+  min-height: 64px;
+  height: auto;
+  gap: 10px;
+  border-radius: 0 0 12px 12px;
+  background: rgba(10,11,13,.96);
+  box-shadow: 0 8px 26px rgba(0,0,0,.32);
+}
+.topbar .main-nav { margin-left:auto; }
+.topbar .search-box { flex: 1 1 260px; justify-self:stretch; width:auto; min-width:180px; max-width:440px; margin-left:auto; }
+.topbar #notificationsButton { order:5; flex:0 0 42px; }
+.topbar #searchButton { order:6; flex:0 0 42px; }
+.topbar .random-button { order:7; flex:0 0 42px; }
+.topbar .account-wrap { order:8; flex:0 0 auto; }
+.genre-section { position:relative !important; top:auto !important; z-index:1; margin:14px 0 0; padding:0; background:transparent; }
+.genre-list { min-width:0; }
+#watch-history { padding-top:20px; padding-bottom:0; }
+#watch-history .history-list { max-width:860px; }
+#watch-history .watch-history-strip { gap:9px; padding-bottom:5px; }
+#watch-history .watch-history-strip .history-entry { flex-basis:104px; border-radius:9px; }
+#watch-history .watch-history-strip .history-entry img { height:126px; }
+#watch-history .history-copy { gap:3px; padding:7px; }
+#watch-history .history-copy strong { font-size:.72rem; }
+#watch-history .history-copy small { font-size:.64rem; }
+#watch-history .history-time { padding:0 7px 7px; font-size:.61rem; }
+@media(max-width:1000px) {
+  .topbar .main-nav { display:none; }
+  .topbar .search-box { max-width:none; }
+}
+@media(max-width:700px) {
+  .page-shell { padding-top:0; }
+  .topbar { flex-wrap:wrap; border-radius:0 0 10px 10px; }
+  .topbar .brand-wrap { order:1; }
+  .topbar .menu-button { order:0; }
+  .topbar .search-box { order:2; flex:1 1 calc(100% - 110px); min-width:120px; }
+  .topbar #notificationsButton { order:3; }
+  .topbar #searchButton { order:4; }
+  .topbar .random-button { order:5; }
+  .topbar .account-wrap { order:6; }
+  #watch-history .watch-history-strip .history-entry { flex-basis:92px; }
+  #watch-history .watch-history-strip .history-entry img { height:112px; }
+}

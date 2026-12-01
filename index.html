@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="discovery.css" />
     <link rel="stylesheet" href="features.css" />
     <link rel="stylesheet" href="enhancements.css" />
+    <link rel="stylesheet" href="layout-fixes.css" />
   </head>
   <body>
     <div class="page-shell">
@@ -24,20 +25,13 @@
         <nav class="main-nav" aria-label="Main navigation"><a href="#home">Home</a><a href="#top-airing">Top Airing</a><a href="#popular">Popular</a><a href="#movies">Movies</a></nav>
         <form id="searchForm" class="search-box" role="search"><span class="search-icon" aria-hidden="true">⌕</span><input id="catalogSearch" type="search" placeholder="Search anime..." autocomplete="off" aria-label="Search anime and movies" /><kbd aria-hidden="true">Ctrl K</kbd></form>
         <button id="searchButton" class="icon-button" type="button" aria-label="Focus search">⌕</button>
-        <button id="randomAnimeButton" class="icon-button random-button" type="button" aria-label="Pick a random anime" title="Random anime">⤨</button>
         <button id="notificationsButton" class="icon-button utility-button" type="button" aria-label="Notifications" title="Notifications">♧</button>
+        <button id="randomAnimeButton" class="icon-button random-button" type="button" aria-label="Pick a random anime" title="Random anime">⤨</button>
         <div class="account-wrap">
           <button id="accountButton" class="account-avatar" type="button" aria-label="Open profile menu" aria-expanded="false">B</button>
           <div id="accountMenu" class="account-menu" hidden>
             <div class="account-summary"><strong id="accountUsername">Guest viewer</strong><span>Blaze TV profile</span></div>
-            <button type="button" data-account-action="profile">Profile</button>
-            <button type="button" data-account-action="history">History</button>
-            <button type="button" data-account-action="list">My list</button>
-            <button type="button" data-account-action="achievements">Achievements</button>
-            <button type="button" data-account-action="settings">Settings</button>
-            <button type="button" data-account-action="username">Change username</button>
-            <button type="button" data-account-action="auth">Sign in / Sign up</button>
-            <button type="button" data-account-action="signout">Sign out</button>
+            <button type="button" data-account-action="profile">Profile</button><button type="button" data-account-action="history">History</button><button type="button" data-account-action="list">My list</button><button type="button" data-account-action="achievements">Achievements</button><button type="button" data-account-action="settings">Settings</button><button type="button" data-account-action="username">Change username</button><button type="button" data-account-action="auth">Sign in / Sign up</button><button type="button" data-account-action="signout">Sign out</button>
           </div>
         </div>
       </header>
@@ -55,16 +49,13 @@
       <section id="popular" class="catalog-section" aria-labelledby="popularHeading"><div class="section-header popular-heading"><div><p class="section-kicker">FAN FAVORITES</p><h2 id="popularHeading">Top Trending</h2></div><div class="popular-tabs" role="tablist" aria-label="Sort popular anime"><button type="button" role="tab" aria-selected="true" data-popular-sort="trending">Trending</button><button type="button" role="tab" aria-selected="false" data-popular-sort="popular">Popular</button><button type="button" role="tab" aria-selected="false" data-popular-sort="rating">Rating</button></div></div><div id="popularGrid" class="series-grid popular-ranked"></div></section>
       <section id="series" class="catalog-section" aria-labelledby="seriesHeading"><div class="section-header"><div><p class="section-kicker">BROWSE THE LIBRARY</p><h2 id="seriesHeading">Anime Series</h2></div><p class="section-note">Choose a show to view its episode list.</p></div><div id="seriesGrid" class="series-grid"></div></section>
       <section id="movies" class="catalog-section" aria-labelledby="moviesHeading"><div class="section-header"><div><p class="section-kicker">FEATURED FILMS</p><h2 id="moviesHeading">Movies</h2></div><p class="section-note">Select a movie to load its available player.</p></div><div id="movieGrid" class="series-grid"></div></section>
-
       <section id="watch-history" class="catalog-section" aria-labelledby="historyHeading"><div class="section-header"><div><p class="section-kicker">PICK UP WHERE YOU LEFT OFF</p><h2 id="historyHeading">Your Watchlist</h2></div><button id="clearHistory" class="history-clear" type="button">Clear history</button></div><div id="watchHistoryGrid" class="history-list"><p class="empty-state">Your played episodes will appear here.</p></div></section>
 
       <section id="watchSection" class="watch-section" aria-label="Video player" hidden>
         <div class="watch-heading"><div><p class="watch-kicker" id="watchSeriesSubtitle">LIBRARY</p><h2 id="watchSeriesTitle">Choose a title</h2></div><span class="player-quality">PLAYER</span></div>
         <div class="watch-layout"><div class="player-main"><div class="video-wrapper"><iframe id="videoPlayer" src="about:blank" title="Video player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><div id="playerPlaceholder" class="player-placeholder"><span class="play-mark" aria-hidden="true">▶</span><p id="playerMessage">Select an episode or movie to play it here.</p></div></div>
           <div class="advanced-player-controls"><button id="fullscreenButton" type="button">⛶ Fullscreen</button><button id="openSourceButton" type="button">↗ Open source</button><label>Subtitle preference <select id="playerSubtitlePreference"><option value="en">English</option><option value="ja">Japanese</option><option value="off">Off</option></select></label></div>
-          <h3 id="videoTitle" class="video-title">Select a title to start watching</h3><div id="episodeCommentMount"></div>
-          <p class="player-hint">Embedded player features such as quality, subtitle tracks, and playback skipping depend on the video host.</p>
-          <div class="player-tools"><button id="skipPreferenceButton" class="settings-toggle" type="button" aria-pressed="false">Auto-skip intro/outro: Off</button><button id="moonModeButton" class="settings-toggle moon-mode-button" type="button" aria-pressed="false">☾ Moon Mode</button></div>
+          <h3 id="videoTitle" class="video-title">Select a title to start watching</h3><div id="episodeCommentMount"></div><p class="player-hint">Embedded player features such as quality, subtitle tracks, and playback skipping depend on the video host.</p><div class="player-tools"><button id="skipPreferenceButton" class="settings-toggle" type="button" aria-pressed="false">Auto-skip intro/outro: Off</button><button id="moonModeButton" class="settings-toggle moon-mode-button" type="button" aria-pressed="false">☾ Moon Mode</button></div>
         </div><aside class="player-playlist" aria-label="Episodes or movie source"><h3 id="playlistHeading">Episodes <span id="episodeCount"></span></h3><div id="episodeList" class="player-playlist-items"></div></aside></div>
       </section>
     </div>
@@ -77,5 +68,6 @@
     <script src="catalog-extension.js"></script>
     <script src="features.js"></script>
     <script src="interface-enhancements.js"></script>
+    <script src="layout-fixes.js"></script>
   </body>
 </html>
