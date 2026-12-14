@@ -4,7 +4,9 @@ if (blackClover) {
   const addedEpisodes = [
     { id: 7, title: 'Episode 7', url: 'https://drive.google.com/file/d/14haBb9b4ccG07w_RYDOa5IOqaJzzKmi_/view?usp=sharing' },
     { id: 8, title: 'Episode 8', url: 'https://drive.google.com/file/d/1MssA8sDHZtDUOeYMi8xhFmUswKyszfLu/view?usp=sharing' },
-    { id: 9, title: 'Episode 9', url: 'https://drive.google.com/file/d/1E8GxT20Bv9B7OeOle1pM4W04HJfhFy0J/view?usp=sharing' }
+    { id: 9, title: 'Episode 9', url: 'https://drive.google.com/file/d/1E8GxT20Bv9B7OeOle1pM4W04HJfhFy0J/view?usp=sharing' },
+    { id: 10, title: 'Episode 10', url: 'https://drive.google.com/file/d/162ZKMMp39xn-DVKErmUHbJinTDDaDPiu/view?usp=sharing' },
+    { id: 11, title: 'Episode 11', url: 'https://drive.google.com/file/d/1eIXZxI2GZtjy3IwdPvlcHDbJKmqwpRjD/view?usp=sharing' }
   ];
   addedEpisodes.forEach((episode) => {
     if (!blackClover.episodes.some((existing) => existing.id === episode.id)) blackClover.episodes.push(episode);
