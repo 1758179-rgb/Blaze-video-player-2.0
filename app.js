@@ -41,7 +41,20 @@ const series = [
   {
     id: 'jujutsu-kaisen-season-3', title: 'Jujutsu Kaisen Season 3', subtitle: 'Jujutsu Kaisen',
     image: 'https://s.yimg.com/lo/mysterio/api/cac10be6bb88ab28fb005ad1c6c00a30356376aa9a9a345766257757e9203877/lightyear_networkapi/resizefill_w960%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fgamesradar_237%2Fec299e89b1cdabecac566efb79252cde', accent: '#8b66ff', rating: 8.8, year: 2026,
-    episodes: [{ id: 1, title: 'Episode 1', url: 'https://drive.google.com/file/d/1GODHTM9LjpjV0zLwwOorWyP7J_Hy_RGi/view?usp=sharing' }]
+    episodes: [
+      { id: 1, title: 'Episode 1', url: 'https://drive.google.com/file/d/1GODHTM9LjpjV0zLwwOorWyP7J_Hy_RGi/view?usp=sharing' },
+      { id: 2, title: 'Episode 2', url: 'https://drive.google.com/file/d/1D9IjCjNuvMiH_jfBWqLhsSQy-ncQ31Km/view?usp=drive_link' },
+      { id: 3, title: 'Episode 3', url: 'https://drive.google.com/file/d/1Fp9_h1C3H_7Mq72jcf4y8oHhgV9eBTVd/view?usp=drive_link' },
+      { id: 4, title: 'Episode 4', url: 'https://drive.google.com/file/d/1WQWBRUK0SFZ4vpjQZ_bH0SeuAGch1mC8/view?usp=drive_link' },
+      { id: 5, title: 'Episode 5', url: 'https://drive.google.com/file/d/1nBT-PybgWqdg-7zRNXCfvZb13NqJG_w0/view?usp=drive_link' },
+      { id: 6, title: 'Episode 6', url: 'https://drive.google.com/file/d/1YBoTyOAOThMGKAKYMbc87rT-4JeOD928/view?usp=drive_link' },
+      { id: 7, title: 'Episode 7', url: 'https://drive.google.com/file/d/14kX-pGEn3y953CSvO5oyiIcD7phgX13r/view?usp=drive_link' },
+      { id: 8, title: 'Episode 8', url: 'https://drive.google.com/file/d/1ieamZsaWVLuyqKotNwuJybu3DV6LzCGu/view?usp=drive_link' },
+      { id: 9, title: 'Episode 9', url: 'https://drive.google.com/file/d/146D4nhaFF9ilZNGRVFt4NbAFQp6Ah_RA/view?usp=drive_link' },
+      { id: 10, title: 'Episode 10', url: 'https://drive.google.com/file/d/16HcqdaY-3JfcTIGopUwRf6s2uJqaoQSM/view?usp=drive_link' },
+      { id: 11, title: 'Episode 11', url: 'https://drive.google.com/file/d/1_EN7iYsni4inU4G0KQMdB7qMl3JXr3RS/view?usp=drive_link' },
+      { id: 12, title: 'Episode 12', url: 'https://drive.google.com/file/d/1ldZYmxvG3Cr7A65OcPYOvdLaJKSA4fjs/view?usp=drive_link' }
+    ]
   },
   {
     id: 'one-piece', title: 'One Piece', subtitle: 'Adventure',
